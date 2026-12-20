@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-11-17T13:57:18Z",
+  "ml_benchmark": {
+    "dataset": "CMU DSL-StrongPasswordData (Longitudinal Sessions 5-8)",
+    "target_subject": "s002",
+    "n_genuine_test_samples": 200,
+    "n_impostor_test_samples": 250,
+    "random_forest": {
+      "accuracy": 0.8,
+      "precision": 0.9583,
+      "recall_tar": 0.575,
+      "f1_score": 0.7188,
+      "far": 0.02,
+      "frr": 0.425,
+      "confusion_matrix": {
+        "tn": 245,
+        "fp": 5,
+        "fn": 85,
+        "tp": 115
+      },
+      "eer": 0.1355,
+      "roc_auc": 0.9428
+    },
+    "one_class_svm": {
+      "accuracy": 0.7267,
+      "precision": 0.9529,
+      "recall_tar": 0.405,
+      "f1_score": 0.5684,
+      "far": 0.016,
+      "frr": 0.595,
+      "confusion_matrix": {
+        "tn": 246,
+        "fp": 4,
+        "fn": 119,
+        "tp": 81
+      },
+      "eer": 0.2975,
+      "roc_auc": 0.763
+    },
+    "hybrid_consensus": {
+      "accuracy": 0.6822,
+      "precision": 1.0,
+      "recall_tar": 0.285,
+      "f1_score": 0.4436,
+      "far": 0.0,
+      "frr": 0.715,
+      "confusion_matrix": {
+        "tn": 250,
+        "fp": 0,
+        "fn": 143,
+        "tp": 57
+      }
+    }
+  },
+  "adaptive_benchmark": {
+    "trials_per_group": 50,
+    "static_authentication": {
+      "genuine_rejection_rate_before_adaptation_frr": 1.0,
+      "impostor_acceptance_rate_far": 0.0
+    },
+    "adaptive_authentication_taba": {
+      "genuine_rejection_rate_after_adaptation_frr": 0.0,
+      "impostor_acceptance_rate_far": 0.0,
+      "frr_reduction_percentage": 100.0,
+      "adaptive_profile_version": 7
+    },
+    "anti_poisoning_security": {
+      "poisoning_attempts": 30,
+      "poison_samples_committed": 0,
+      "poisoning_success_rate": 0.0,
+      "profile_means_corrupted": false,
+      "anchor_boundary_intact": true
+    }
+  },
+  "performance_benchmark": {
+    "iterations_measured": 100,
+    "feature_extraction_ms": {
+      "mean": 0.022,
+      "std": 0.002,
+      "min": 0.021,
+      "max": 0.038
+    },
+    "ml_inference_ms": {
+      "mean": 29.675,
+      "std": 4.9,
+      "min": 15.272,
+      "max": 45.381
+    },
+    "proof_generation_ms": {
+      "mean": 2.737,
+      "std": 0.459,
+      "min": 2.488,
+      "max": 6.387
+    },
+    "proof_verification_ms": {
+      "mean": 10.555,
+      "std": 0.351,
+      "min": 10.191,
+      "max": 12.491
+    },
+    "total_authentication_latency_ms": {
+      "mean": 42.989,
+      "std": 4.918,
+      "min": 28.285,
+      "max": 58.673
+    }
+  }
+}

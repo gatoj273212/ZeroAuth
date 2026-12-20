@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZeroAuth | Project presentation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a101c;color:#f0f6ff;font:clamp(16px,1.7vw,26px)/1.55 "Segoe UI",sans-serif}
+main{width:min(90vw,1280px);margin:auto}
+section{display:none;min-height:86vh;padding:6vh 0;align-items:center;gap:5vw}
+section.current{display:flex}
+h1{font-size:clamp(38px,5vw,82px);line-height:1.06;letter-spacing:-.04em;margin:24px 0}
+h2{font-size:1.6em;line-height:1.15}
+p,li{color:#b9c9de;max-width:54ch}
+strong,a,small{color:#68e5c0}
+small{font:bold .7em monospace;letter-spacing:.12em}
+img,video{max-width:100%;max-height:76vh;object-fit:contain;border:1px solid #324559;border-radius:16px}
+img{width:50%}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #324559}
+button{color:#68e5c0;background:#142233;border:1px solid #324559;border-radius:9px;cursor:pointer;padding:10px 18px;font-size:16px}
+button:disabled{opacity:.4}
+.flow{display:flex;align-items:stretch;gap:12px;margin-top:6vh;flex-wrap:wrap}
+.flow div{background:#142233;flex:1 1 200px;padding:26px;border-radius:14px;border-top:4px solid #68e5c0}
+@media(max-width:800px){section.current{display:block}img{width:100%;max-height:42vh}}
+@media print{section,section.current{display:block;break-after:page}nav,video{display:none}body{background:white;color:black}p,li,strong,a,small{color:#143043}.flow div{background:#eee}}
+</style></head>
+<body><main>
+<section class="current"><div><small>ZEROAUTH &nbsp; / &nbsp; RESEARCH PROTOTYPE</small>
+<h1>Who is typing after sign-in?</h1>
+<p>A shared workstation can change hands during an active session. ZeroAuth checks for sustained changes in typing rhythm inside an opt-in writing workspace.</p></div>
+<img src="workspace.png" alt="Synthetic trial showing changes in typing and two high risk scores"></section>
+<section><div><small>01 &nbsp; / &nbsp; DESIGN</small><h1>Two ways to sign in</h1>
+<p>Use the local typing models to authorize a Schnorr proof, or select a registered passkey for device verification.</p>
+<p>After sign-in, the writer chooses whether to enable typing checks.</p></div>
+<img src="overview.png" alt="Session overview for a virtual passkey login"></section>
+<section><div><small>02 &nbsp; / &nbsp; DATA FLOW</small><h1>What leaves the device?</h1>
+<div class="flow"><div><strong>Browser</strong><p>Calculate timing summaries over 50 keys. Refresh every 25 new keys.</p></div>
+<div><strong>Local agent</strong><p>Compare the sample with enrollment. Return timing differences and model signals.</p></div>
+<div><strong>Backend</strong><p>Verify login credentials. Enforce revocation when the browser requests a lock.</p></div></div>
+<p>The central API receives no draft text, raw keystrokes or behavioural scores.</p></div></section>
+<section><div><small>03 &nbsp; / &nbsp; CONTROLLED DEMO</small><h2>Synthetic timings and a virtual passkey</h2>
+<video controls preload="metadata" src="zeroauth-demo.webm"></video></div></section>
+<section><div><small>04 &nbsp; / &nbsp; EVIDENCE</small><h1>From a score to a session lock</h1>
+<p>The local rule combines four timing deviations with Random Forest, One-Class SVM and drift signals. A score of 60 or more in three consecutive windows triggers a lock.</p>
+<p>In the browser test, the backend returned <strong>HTTP 401</strong> on the next dashboard request. This verifies session enforcement under the tested conditions.</p></div></section>
+<section><div><small>05 &nbsp; / &nbsp; NEXT EXPERIMENT</small><h1>How often does the rule get it wrong?</h1>
+<p>The browser and local agent are trusted. Free typing differs from guided enrollment. Slow typing, new keyboards and long pauses complicate detection.</p>
+<p>Measure false locks per genuine hour, missed handovers and time to detection on separate days with consenting participants.</p>
+<a href="continuous_auth.md">Read the trial protocol &rarr;</a></div></section>
+<nav><button id="prev">Previous</button><small aria-live="polite" id="position"></small><button id="next">Next</button></nav>
+</main>
+<script>
+const pages = Array.from(document.querySelectorAll("section"));
+let index = 0;
+function go(n) {
+  document.querySelector("video").pause();
+  index = Math.max(0,Math.min(n,pages.length-1));
+  pages.forEach((p,i) => p.classList.toggle("current",i===index));
+  document.getElementById("position").textContent = "ZEROAUTH   /   " + (index+1) + " OF " + pages.length;
+  document.getElementById("prev").disabled = index===0;
+  document.getElementById("next").disabled = index===pages.length-1;
+  window.scrollTo(0,0);
+}
+document.getElementById("prev").onclick = () => go(index-1);
+document.getElementById("next").onclick = () => go(index+1);
+addEventListener("keydown",e => {
+  if(e.target.tagName==="VIDEO")return;
+  if(e.key==="ArrowLeft")go(index-1);
+  if(e.key==="ArrowRight")go(index+1);
+});
+go(0);
+</script></body></html>

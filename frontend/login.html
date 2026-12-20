@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | ZeroAuth</title>
+<link rel="stylesheet" href="css/console.css">
+<script defer src="js/keystroke.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/passkeys.js"></script>
+<script defer src="js/login.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><b>ZA</b> ZeroAuth</a>
+<nav><a href="register.html">Enroll</a><a href="login.html">Sign in</a><a href="dashboard.html">Dashboard</a></nav>
+<a class="quiet" href="workspace.html">Workspace &rarr;</a></header>
+<main>
+<div class="kicker">Account access</div><h1>Sign in</h1>
+<p>New here? <a href="register.html">Enroll on this device</a> before your first login.</p>
+<div class="grid"><div>
+<section><label for="loginUsername">Username</label>
+<input id="loginUsername" autocomplete="username" placeholder="Your registered username">
+<button class="quiet" type="button" id="usePasskey">Use passkey</button>
+<span role="status" id="passkeyStatus"></span>
+</section>
+<section><div class="row"><h2>Or use your typing profile</h2><button id="btnLoginReset" class="quiet">Reset</button></div>
+<p>Type this sentence at your normal pace. Verification starts automatically.</p>
+<label class="phrase" id="loginPhraseDisplay" for="loginTypingInput"></label>
+<input id="loginTypingInput" autocomplete="off" spellcheck="false" placeholder="Type the sentence here">
+<div id="loginAlertBox" role="alert" style="display:none"><span id="loginAlertText"></span></div>
+<dl><dt>Key hold</dt><dd id="hudDwell">&mdash;</dd><dt>Flight time</dt><dd id="hudFlight">&mdash;</dd><dt>Speed</dt><dd id="hudCadence">&mdash;</dd></dl>
+<button disabled id="btnProceedDashboard">Continue to dashboard &rarr;</button></section></div>
+<div>
+<section id="stage1Box"><div class="kicker">01 / Local models</div><h2 id="stage1Badge">Awaiting input</h2>
+<div class="track"><div id="trustMeterFill"></div></div><p id="trustScoreText">No sample yet</p>
+<details><summary>Timing details &middot; <span id="loginFeatureStatus">Pending</span></summary>
+<dl><dt>Mean key hold</dt><dd id="featDwellMean">&mdash;</dd><dt>Key hold deviation</dt><dd id="featDwellStd">&mdash;</dd><dt>Flight time</dt><dd id="featFlightMean">&mdash;</dd><dt>Press interval</dt><dd id="featKPMean">&mdash;</dd><dt>Typing speed</dt><dd id="featSpeedWpm">&mdash;</dd><dt>Variability</dt><dd id="featVariability">&mdash;</dd></dl>
+</details></section>
+<section id="stage2Box"><div class="kicker">02 / Schnorr proof</div><h2 id="stage2Badge">Awaiting local check</h2>
+<p id="zkpStep1">Commitment</p><p id="zkpStep2">Server challenge</p><p id="zkpStep3">Local response</p><p id="zkpStep4">Server verification</p></section>
+</div></div></main></body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session overview | ZeroAuth</title>
+<link rel="stylesheet" href="css/console.css">
+<script defer src="js/api.js"></script>
+<script defer src="js/passkeys.js"></script>
+<script defer src="js/dashboard.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><b>ZA</b> ZeroAuth</a>
+<nav><a aria-current="page" href="dashboard.html">Overview</a><a href="workspace.html">Workspace</a></nav>
+<button class="quiet" id="btnRevokeSession" disabled>Sign out</button></header>
+<main>
+<div class="kicker">Account &nbsp; / &nbsp; Security</div>
+<h1>Session overview</h1>
+<p role="status" id="notice">Checking session&hellip;</p>
+<a id="signIn" hidden href="login.html">Return to login &rarr;</a>
+<div id="verified" hidden>
+<section class="row">
+<div class="identity"><b id="dashUserAvatar"></b><div><h2 id="dashUserName"></h2><span id="dashUserEmail"></span></div></div>
+<a class="action" href="workspace.html">Open writing workspace &rarr;</a>
+</section>
+<div class="metrics">
+<section>Session<strong id="telemetryAuthStatus"></strong></section>
+<section>Login method<strong id="telemetryCryptoStatus"></strong></section>
+<section>Login match<strong id="telemetryConsensus">&mdash;</strong></section>
+<section>Login duration<strong id="telemetryAuthDuration">&mdash;</strong></section>
+</div>
+<div class="grid">
+<section>
+<h2>Security Safeguards</h2>
+<p>Monitoring is opt-in and runs only inside the writing workspace. The text never leaves client OS memory through ZeroAuth's monitoring API. The local agent receives timing summaries.</p>
+<details><summary>Schnorr Zero-Knowledge proof</summary>
+<p>The agent answers a fresh challenge after a local typing check. The server checks the proof against the registered public key. A passkey login uses a separate device credential.</p>
+<code id="schnorrPubKeyVal"></code></details>
+</section>
+<section><h2>Passkeys</h2>
+<p>Use your device lock to sign in next time. Add a passkey within five minutes of login at localhost:8080.</p>
+<button class="quiet" id="addPasskey">Add passkey</button>
+<button class="quiet" id="checkDevice">Check device support</button>
+<p id="passkeyStatus" role="status"></p></section>
+</div>
+<section>
+<div class="row"><h2>Recent activity</h2><div><button id="btnClearDemoLogs" class="quiet">Clear view</button>
+<button id="btnExportTelemetry" class="quiet">Export JSON</button></div></div>
+<div class="scroll"><table><thead><tr><th>Local time</th><th>Event</th><th>Result</th></tr></thead><tbody id="auditLogsTableBody"></tbody></table></div>
+</section></div></main></body></html>

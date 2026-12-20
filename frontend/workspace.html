@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing workspace | ZeroAuth</title>
+<link rel="stylesheet" href="css/console.css">
+<script defer src="js/api.js"></script>
+<script defer src="js/keystroke.js"></script>
+<script defer src="js/continuous_monitor.js"></script>
+<script defer src="js/workspace.js"></script>
+</head>
+<body>
+<header><a class="brand" href="dashboard.html"><b>ZA</b> ZeroAuth</a>
+<nav><a href="dashboard.html">Overview</a><a aria-current="page" href="workspace.html">Workspace</a></nav>
+<span id="user">Checking session</span></header>
+<main>
+<div class="kicker">Continuous authentication &nbsp; / &nbsp; Experimental</div>
+<h1>Writing workspace</h1>
+<p id="notice" role="status">Checking your session&hellip;</p>
+<div class="grid">
+<section>
+<div class="row"><h2>Scratchpad</h2><button id="toggle" disabled>Enable monitoring</button></div>
+<p>Opt in to measure typing in this field only. Timing summaries go to the local agent. This page discards the draft on lock or exit. Avoid entering sensitive information.</p>
+<textarea autocomplete="off" spellcheck="false" autocorrect="off" id="draft" aria-label="Temporary scratchpad" disabled placeholder="Write a few sentences in your own words&hellip;"></textarea>
+<div class="row"><label for="progress" id="count">0 / 50 keys</label><progress id="progress" max="50" value="0"></progress></div>
+<p>After 50 keys, each 25 new keys triggers a check. A pause over 3 seconds starts a new window. Three consecutive scores of 60 or more require a fresh login.</p>
+</section>
+<section>
+<div class="row"><h2>Session risk</h2><span id="state" class="pill">Off</span></div>
+<div class="score"><strong id="score">&mdash;</strong> / 100</div>
+<div class="chart" id="history" aria-label="Last 24 risk scores"></div>
+<p>Experimental risk index, not a probability. Higher scores indicate greater changes from enrollment.</p>
+<dl><dt>Random Forest</dt><dd id="rf">&mdash;</dd><dt>One-Class SVM</dt><dd id="svm">&mdash;</dd><dt>Drift</dt><dd id="drift">&mdash;</dd></dl>
+</section></div>
+<section>
+<h2>What changed?</h2>
+<p>Each timing contributes up to 20 points. The three model signals contribute up to 20 more. Guided enrollment and free typing can differ.</p>
+<div class="scroll"><table><thead><tr><th>Timing</th><th>Baseline</th><th>Current</th><th>Points</th></tr></thead><tbody id="terms"></tbody></table></div>
+</section>
+<section>
+<details><summary>Optional evaluation trial</summary>
+<p>With permission from everyone involved, select this before starting. The download contains relative times, key counts, latency and risk scores. Only share aggregate results.</p>
+<label><input id="record" type="checkbox"> Keep trial metrics in this tab until exit, including after a lock</label>
+<div class="row"><button id="handover" class="quiet" disabled>Mark handover</button>
+<button id="download" class="quiet" disabled>Save trial JSON</button></div>
+<p id="trialStatus" role="status"></p></details>
+</section>
+<section><h2>Session activity</h2><ol id="events"></ol></section>
+<a href="login.html" id="login" hidden>Return to login &rarr;</a>
+</main></body></html>

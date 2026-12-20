@@ -1,0 +1,10 @@
+**
+!backend/
+!backend/*.py
+!zeroauth_crypto/
+!zeroauth_crypto/*.py
+!benchmark_results.json
+!constraints.txt
+!requirements-backend.txt
+backend/*.db*
+**/__pycache__

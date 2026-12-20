@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrollment | ZeroAuth</title>
+<link rel="stylesheet" href="css/console.css">
+<script defer src="js/keystroke.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/register.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><b>ZA</b> ZeroAuth</a>
+<nav><a href="register.html">Enroll</a><a href="login.html">Sign in</a><a href="dashboard.html">Dashboard</a></nav>
+<a class="quiet" href="workspace.html">Workspace &rarr;</a></header>
+<main>
+<div class="kicker">Set up this device</div><h1>Create a typing profile</h1>
+<p>Type at your usual pace. This device keeps the models and private key. Your username, email and public key go to the server.</p>
+<div class="grid"><div><section>
+<label for="regUsername">Username</label><input id="regUsername" autocomplete="username" placeholder="3 to 32 letters, digits or underscores">
+<label for="regEmail">Email</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com">
+<div class="row"><span id="targetIndicator">Target: 10 samples</span><div><button id="btnTarget5" class="btn-outline">5</button> <button id="btnTarget10">10</button> <button id="btnTarget20" class="btn-outline">20</button></div></div>
+</section><section>
+<div class="row"><h2 id="phraseLabelSample">Sample 1</h2><span id="phraseCharCount"></span></div>
+<label class="phrase" id="phraseDisplay" for="regTypingInput"></label>
+<input id="regTypingInput" autocomplete="off" spellcheck="false" placeholder="Type the sentence above">
+<div id="regAlertBox" role="alert" style="display:none"><span id="regAlertText"></span></div>
+<p id="liveCollectorStatus" role="status">Ready to type.</p>
+<button class="quiet" id="btnResetAttempt">Reset attempt</button> <button class="quiet" id="btnShufflePhrase">Change sentence</button>
+</section></div>
+<div>
+<section><div class="kicker">Enrollment</div>
+<h2 id="regStatusBadge"></h2><div class="track"><div id="enrollmentProgressBar"></div></div>
+<div class="row"><span id="enrollmentProgressText"></span><span id="enrollmentPercent"></span></div>
+<button id="btnFinalizeRegistration" disabled>Collect samples</button>
+<details><summary>Sample list</summary><div id="sampleTrackerList"></div></details>
+</section>
+<section><h2>Last sample</h2><span id="liveFeatureBadge"></span>
+<dl><dt>Key hold</dt><dd id="statDwell">&mdash;</dd><dt>Flight time</dt><dd id="statFlight">&mdash;</dd><dt>Press interval</dt><dd id="statKP">&mdash;</dd><dt>Speed</dt><dd id="statSpeed">&mdash;</dd><dt>Variability</dt><dd id="statCV">&mdash;</dd><dt>Pauses</dt><dd id="statPauses">&mdash;</dd></dl>
+<div id="featuresPreviewBox"></div></section>
+</div></div></main></body></html>

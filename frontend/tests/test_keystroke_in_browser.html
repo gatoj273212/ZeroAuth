@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browser Keystroke Timing Unit Tests | ZeroAuth</title>
+  <style>
+    body { font-family: monospace; background: #070b14; color: #f8fafc; padding: 2rem; }
+    h1 { color: #10b981; }
+    .test-case { margin: 0.5rem 0; padding: 0.5rem 1rem; border-radius: 4px; background: rgba(255,255,255,0.03); }
+    .pass { border-left: 4px solid #10b981; color: #00f59b; }
+    .fail { border-left: 4px solid #ef4444; color: #f87171; }
+    #summary { font-size: 1.2rem; font-weight: bold; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>ZeroAuth Stage 5: Keystroke Timing In-Browser Verification</h1>
+  <div id="testResults"></div>
+  <div id="summary">Running tests...</div>
+
+  <input type="text" id="dummyInput" style="position: absolute; left: -9999px;">
+
+  <script src="../js/keystroke.js"></script>
+  <script>
+    const resultsDiv = document.getElementById("testResults");
+    const summaryDiv = document.getElementById("summary");
+    let passedCount = 0;
+    let failedCount = 0;
+
+    function assert(name, condition, errorDetails = "") {
+      const el = document.createElement("div");
+      if (condition) {
+        passedCount++;
+        el.className = "test-case pass";
+        el.textContent = `✔ PASS: ${name}`;
+      } else {
+        failedCount++;
+        el.className = "test-case fail";
+        el.textContent = `✖ FAIL: ${name} ${errorDetails}`;
+      }
+      resultsDiv.appendChild(el);
+    }
+
+    function runTests() {
+      const dummy = document.getElementById("dummyInput");
+      const collector = new KeystrokeDynamicsCollector({
+        targetPhrase: "I love machine learning",
+        pauseThresholdMs: 250
+      });
+      collector.attach(dummy);
+
+      // Test 1: Mathematical helpers
+      const mean = collector._mean([0.1, 0.2, 0.3]);
+      assert("Mean calculation", Math.abs(mean - 0.2) < 1e-6);
+
+      const std = collector._std([0.1, 0.2, 0.3], 0.2);
+      assert("Standard deviation calculation", Math.abs(std - 0.1) < 1e-4);
+
+      const rmssd = collector._rmssd([0.1, 0.2, 0.15]);
+      assert("RMSSD calculation", rmssd > 0);
+
+      // Test 2: Simulated keypress sequence for "I love"
+      collector.completedPresses = [
+        { key: "I", pressTime: 1000, releaseTime: 1090, dwellMs: 90 },
+        { key: " ", pressTime: 1150, releaseTime: 1220, dwellMs: 70 },
+        { key: "l", pressTime: 1210, releaseTime: 1300, dwellMs: 90 }, // rollover: press 1210 before release 1220
+        { key: "o", pressTime: 1360, releaseTime: 1440, dwellMs: 80 }
+      ];
+
+      // Test 3: Dwell times extraction
+      const dwells = collector.completedPresses.map(p => p.dwellMs / 1000.0);
+      assert("Dwell time extraction array length", dwells.length === 4);
+      assert("First dwell time equals 0.090s", Math.abs(dwells[0] - 0.090) < 1e-6);
+
+      // Test 4: Flight times calculation
+      const flights = [];
+      for (let i = 0; i < collector.completedPresses.length - 1; i++) {
+        flights.push((collector.completedPresses[i + 1].pressTime - collector.completedPresses[i].releaseTime) / 1000.0);
+      }
+      // flights:
+      // i=0: 1150 - 1090 = +0.060s
+      // i=1: 1210 - 1220 = -0.010s (rollover!)
+      // i=2: 1360 - 1300 = +0.060s
+      assert("Flight times count equals 3", flights.length === 3);
+      assert("Flight time 1 positive (0.060s)", Math.abs(flights[0] - 0.060) < 1e-6);
+      assert("Flight time 2 negative rollover (-0.010s)", Math.abs(flights[1] - (-0.010)) < 1e-6);
+
+      // Test 5: Key-Pair latencies
+      const keyPairs = [];
+      for (let i = 0; i < collector.completedPresses.length - 1; i++) {
+        keyPairs.push((collector.completedPresses[i + 1].pressTime - collector.completedPresses[i].pressTime) / 1000.0);
+      }
+      // i=0: 1150 - 1000 = 0.150s
+      // i=1: 1210 - 1150 = 0.060s
+      // i=2: 1360 - 1210 = 0.150s
+      assert("Key-Pair down-to-down latency 1 equals 0.150s", Math.abs(keyPairs[0] - 0.150) < 1e-6);
+      assert("Identity H[1] + UD[1,2] == DD[1,2] (0.070 + (-0.010) == 0.060)", Math.abs((dwells[1] + flights[1]) - keyPairs[1]) < 1e-6);
+
+      // Test 6: Incomplete sample rejection
+      dummy.value = "I love"; // Incomplete
+      const incompleteResult = collector.finalizeSample();
+      assert("Incomplete sample is rejected (isValid: false)", incompleteResult.isValid === false);
+      assert("Incomplete error mentions expected phrase", incompleteResult.error.includes("Expected"));
+
+      // Test 7: Interruption handler
+      let interruptedCaught = false;
+      collector.onInterrupted = (reason) => { interruptedCaught = true; };
+      collector.interrupt("Window focus lost");
+      assert("Interruption resets collector and triggers callback", interruptedCaught && collector.isRecording === false);
+
+      // Test 8: Auto-repeat handling simulation
+      collector.reset();
+      const mockRepeatEvent = { key: "a", repeat: true, preventDefault: () => {} };
+      collector._handleKeyDown(mockRepeatEvent);
+      assert("OS auto-repeat keydown ignored", collector.pendingDowns.size === 0 && collector.completedPresses.length === 0);
+
+      // Summary
+      summaryDiv.innerHTML = `Tests completed: <span style="color: #00f59b;">${passedCount} Passed</span>, <span style="color: #f87171;">${failedCount} Failed</span>`;
+      summaryDiv.style.color = failedCount === 0 ? "#00f59b" : "#f87171";
+    }
+
+    window.onload = runTests;
+  </script>
+</body>
+</html>

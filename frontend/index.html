@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing dynamics | ZeroAuth</title>
+<link rel="stylesheet" href="css/console.css">
+<script defer src="js/keystroke.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/index.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><b>ZA</b> ZeroAuth</a>
+<nav><a href="register.html">Enroll</a><a href="login.html">Sign in</a><a href="dashboard.html">Dashboard</a></nav>
+<a class="quiet" href="workspace.html">Workspace &rarr;</a></header>
+<main>
+<div class="grid hero">
+<div><div class="kicker">Behavioural authentication &nbsp; / &nbsp; Research prototype</div>
+<h1>Who&rsquo;s typing after sign-in?</h1>
+<p>ZeroAuth checks for a change in typing rhythm while you write. If the change persists, it locks the workspace and asks you to sign in again.</p>
+<div class="identity"><a class="action" href="register.html">Create a profile &rarr;</a><a href="login.html">Sign in</a></div></div>
+<section><div class="row"><h2>Try a timing sample</h2><button class="quiet" id="previewResetBtn">Reset</button></div>
+<p>Type the phrase to see how your keys overlap. This preview runs in the browser without enrollment.</p>
+<label class="phrase" for="previewTypingInput">I love machine learning</label>
+<input id="previewTypingInput" placeholder="Type the phrase here" autocomplete="off" spellcheck="false">
+<dl><dt>Mean key hold</dt><dd id="metricDwell">&mdash;</dd><dt>Press interval</dt><dd id="metricLatency">&mdash;</dd><dt>Typing speed</dt><dd id="metricSpeed">&mdash;</dd><dt>Sample</dt><dd id="metricTrust">&mdash;</dd></dl>
+</section></div>
+<div class="steps">
+<section><div class="kicker">01 / Enroll</div><h2>Build a baseline</h2><p>Type guided samples on this device. The local agent trains two models and stores your private key.</p></section>
+<section><div class="kicker">02 / Authenticate</div><h2>Prove key ownership</h2><p>Sign in with typing and a Schnorr proof. Add a passkey on the dashboard for subsequent logins.</p></section>
+<section><div class="kicker">03 / Monitor</div><h2>Check for changes</h2><p>Opt in to local assessments inside the scratchpad. Inspect each risk score and pause at any time.</p></section>
+</div></main></body></html>
