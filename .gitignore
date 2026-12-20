@@ -1,6 +1,6 @@
 # ==============================================================================
 # ZeroAuth .gitignore
-# Strictly prevents leakage of private keys, biometrics, models, and databases
+# Exclude private keys, biometrics, models and runtime databases
 # ==============================================================================
 
 # Python Bytecode and Caches
@@ -88,7 +88,7 @@ logs/
 Thumbs.db
 desktop.ini
 
-# Stage 10 Local Agent Keystore & User Profiles
+# Local agent keystore and user profiles
 local_agent/.keystore/
 local_agent/models/
 local_agent/profiles/
@@ -96,3 +96,9 @@ local_agent/profiles/
 
 dataset/profiles/
 artifacts/
+
+# Personal interview notes and downloaded trial records
+docs/portfolio.md
+trial-*.json
+*.db-wal
+*.db-shm

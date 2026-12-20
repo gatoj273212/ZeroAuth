@@ -1,12 +1,29 @@
 # ZeroAuth
 
-**Who is typing after sign-in?** ZeroAuth is a local-first research prototype that checks typing rhythm in an opt-in writing workspace. Sustained changes clear the draft and request server-side session revocation.
+[![Build and tests](https://github.com/gatoj273212/ZeroAuth/actions/workflows/tests.yml/badge.svg)](https://github.com/gatoj273212/ZeroAuth/actions/workflows/tests.yml)
 
-[Watch the captioned walkthrough](docs/zeroauth-demo.webm) &middot; [Presentation](docs/presentation.html) &middot; [Dashboard](docs/overview.png) &middot; [Evaluation protocol](docs/continuous_auth.md) &middot; [Interview notes](docs/portfolio.md)
+**Passwordless sign-in and continuous typing checks in a private writing workspace.** Sign in with a passkey or a Schnorr proof. When you enable monitoring, a local agent checks for sustained changes in your typing rhythm and the browser requests session revocation if the risk stays high.
 
-![Workspace showing a controlled synthetic change in typing rhythm](docs/workspace.png)
+[Watch the 75-second demo](docs/zeroauth-demo.webm) | [Quick start](#run-locally) | [Architecture](#architecture) | [Tests](#verification) | [Documentation](docs/README.md)
 
-The walkthrough uses synthetic timings, temporary accounts and a virtual authenticator. All displayed scores come from the running pipeline. Human detection accuracy remains unmeasured.
+![ZeroAuth workspace showing local typing measurements and session risk](docs/workspace.png)
+
+The walkthrough uses synthetic timings and a virtual passkey. Real-world handover detection accuracy remains unmeasured.
+
+## Project structure
+
+| Directory | Responsibility |
+| --- | --- |
+| [frontend](frontend/) | Enrollment, sign-in, dashboard, writing workspace and browser checks |
+| [local_agent](local_agent/) | Device key storage, local model inference and proof authorization |
+| [backend](backend/) | Flask API, WebAuthn verification, sessions and SQLite storage |
+| [zeroauth_crypto](zeroauth_crypto/) | Schnorr proof generation and verification |
+| [ml](ml/) | Timing features, model training, drift detection and risk scoring |
+| [dataset](dataset/) | Local data directories. Only empty placeholders are tracked |
+| [tests](tests/) | Python regression tests and JavaScript windowing tests |
+| [scripts](scripts/) | Browser walkthrough and offline trial evaluation |
+| [requirements](requirements/) | Backend dependencies and tested version constraints |
+| [docs](docs/) | Architecture, evaluation protocol, presentation and demo assets |
 
 ## Run locally
 
@@ -14,7 +31,7 @@ Use Python 3.14 on Windows for the tested dependency set. Open PowerShell in the
 
 ```powershell
 py -3.14 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt -c requirements/constraints.txt
 .venv\Scripts\python.exe run_demo.py
 ```
 
@@ -57,10 +74,12 @@ node --test tests/monitor.test.js
 
 Use Node 24 and Microsoft Edge for the last two suites. Stop the running demo first so the browser test can use ports 5000, 5001 and 8080. It creates an isolated test database and a virtual passkey. Set `ZEROAUTH_SCREENSHOTS=1` to refresh the screenshots. For the video, install the recorder with `python -m playwright install ffmpeg` and set `ZEROAUTH_VIDEO=1` before the browser run.
 
-The Windows regression workflow also defines an Ubuntu container build. For the backend only, use `docker build -t zeroauth-api .` and `docker run --rm -p 127.0.0.1:5000:5000 -v zeroauth-data:/data zeroauth-api`. Run `python -m local_agent.agent` and `python -m http.server 8080 --bind 127.0.0.1 --directory frontend` on the host separately. The container uses the Flask development server for local demonstrations.
+### Docker backend
+
+The [CI workflow](.github/workflows/tests.yml) checks Windows and an Ubuntu container. For the backend only, use `docker build -t zeroauth-api .` and `docker run --rm -p 127.0.0.1:5000:5000 -v zeroauth-data:/data zeroauth-api`. Run `python -m local_agent.agent` and `python -m http.server 8080 --bind 127.0.0.1 --directory frontend` on the host separately. The container uses the Flask development server for local demonstrations.
 
 ## Research scope
 
-See [continuous assessment, API and limitations](docs/continuous_auth.md). Earlier reports such as [ML methodology](docs/ml_methodology.md), [dataset report](docs/dataset_report.md), [adaptive learning](docs/adaptive_learning.md) and [benchmark results](benchmark_results.json) describe earlier experiments. Their metrics do not measure free-text handover detection. Legacy guides and design mockups are excluded from the public snapshot.
+See [continuous assessment, API and limitations](docs/continuous_auth.md). Earlier reports such as [ML methodology](docs/ml_methodology.md), [dataset report](docs/dataset_report.md), [adaptive learning](docs/adaptive_learning.md) and [benchmark results](frontend/data/benchmark_results.json) describe earlier experiments. Their metrics do not measure free-text handover detection.
 
 Keep real profiles, models, private keys, databases and trial files out of Git. Inspect the full commit history for private data before publishing.

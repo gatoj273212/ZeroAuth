@@ -1,12 +1,11 @@
 """
-ZeroAuth Stage 13: Dashboard and Evaluation Endpoint Unit Tests
+ZeroAuth Dashboard and Evaluation Endpoint Unit Tests
 ==============================================================
 Validates:
 1. Backend GET /api/benchmark-results endpoint.
 2. Structure and completeness of benchmark_results.json.
 3. Existence and integrity of frontend dashboard assets (HTML, CSS, JS, workspace monitor).
 4. Validation that no private keys or raw keystrokes are exposed in dashboard payloads.
-5. Verification of all 6 demonstration scenario definitions and consistency rules.
 """
 
 import json
@@ -15,12 +14,12 @@ from pathlib import Path
 from backend.app import create_app
 
 
-class TestStage13EvaluationDashboard(unittest.TestCase):
-    """Test suite validating Stage 13 dashboard backend endpoints and assets."""
+class TestDashboard(unittest.TestCase):
+    """Test suite validating dashboard backend endpoints and assets."""
 
     def setUp(self):
         self.project_root = Path(__file__).resolve().parent.parent
-        self.app = create_app(test_config={"TESTING": True})
+        self.app = create_app(test_config={"TESTING": True, "DATABASE_PATH": ":memory:"})
         self.client = self.app.test_client()
 
     def test_benchmark_results_endpoint_success(self):

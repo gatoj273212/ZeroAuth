@@ -1,7 +1,7 @@
 """
-ZeroAuth Stage 12: Comprehensive Test Scenarios
+ZeroAuth Authentication Scenarios
 ===============================================
-Implements dedicated tests for all 12 evaluation scenarios required by Stage 12:
+Implements dedicated tests for all 12 evaluation scenarios:
 
 Scenario 1:  Genuine user login (Full flow from keystroke capture to session creation).
 Scenario 2:  Different user login (Cadence belonging to another typist is rejected).
@@ -58,7 +58,7 @@ def generate_synthetic_samples(n: int = 15, jitter: float = 0.002, seed: int = 4
     return samples
 
 
-class TestStage12Scenarios(unittest.TestCase):
+class TestAuthenticationScenarios(unittest.TestCase):
     """Test suite executing the 12 evaluation scenarios."""
 
     def setUp(self):

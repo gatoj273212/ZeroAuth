@@ -446,7 +446,7 @@ def execute_all_benchmarks(output_json_path: Optional[Path] = None) -> Dict[str,
     }
 
     if output_json_path is None:
-        output_json_path = _BASE_DIR / "benchmark_results.json"
+        output_json_path = _BASE_DIR / "frontend" / "data" / "benchmark_results.json"
     
     with open(output_json_path, "w", encoding="utf-8") as f:
         json.dump(all_results, f, indent=2)

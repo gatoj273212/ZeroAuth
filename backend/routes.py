@@ -298,7 +298,7 @@ def benchmark_results():
     """
     import json
     from pathlib import Path
-    benchmark_file = Path(__file__).resolve().parent.parent / "benchmark_results.json"
+    benchmark_file = Path(__file__).resolve().parent.parent / "frontend" / "data" / "benchmark_results.json"
     if benchmark_file.exists():
         with open(benchmark_file, "r", encoding="utf-8") as f:
             data = json.load(f)
