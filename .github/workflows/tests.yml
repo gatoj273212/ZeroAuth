@@ -6,12 +6,12 @@ jobs:
   regression:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
           cache: pip
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - run: python -m pip install -r requirements.txt -c constraints.txt playwright==1.66.1
@@ -25,11 +25,11 @@ jobs:
   container:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: docker build -t zeroauth-api .
       - name: Check live container and protected route
         run: |
           docker run -d --name api -p 127.0.0.1:5000:5000 zeroauth-api
           trap 'docker logs api; docker rm -f api' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5000/api/benchmark-results > /dev/null
+          curl --retry 15 --retry-all-errors --retry-delay 1 --max-time 4 -fsS http://127.0.0.1:5000/api/benchmark-results > /dev/null
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5000/api/dashboard)" = 401
